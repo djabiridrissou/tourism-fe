@@ -8,9 +8,9 @@ const Footer = () => {
           <div>
             <div className="flex items-center mb-6">
               <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center">
-                <span className="text-[#006B3F] font-playfair text-lg font-bold">DG</span>
+                <span className="text-[#006B3F] font-playfair text-lg font-bold"></span>
               </div>
-              <span className="ml-3 text-lg font-bold text-white font-montserrat">DiscoverGhana</span>
+              <span className="ml-3 text-lg font-bold text-white font-montserrat"></span>
             </div>
             <p className="text-gray-400 mb-6">
               Your comprehensive guide to experiencing Ghana's rich culture, natural beauty, and hidden gems.

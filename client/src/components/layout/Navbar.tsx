@@ -41,10 +41,7 @@ const Navbar = () => {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex-shrink-0 flex items-center">
-              <div className="h-10 w-10 rounded-full bg-[#006B3F] flex items-center justify-center">
-                <span className="text-white font-playfair text-lg font-bold">DG</span>
-              </div>
-              <span className="ml-3 text-lg font-bold text-[#006B3F] font-montserrat">DiscoverGhana</span>
+              <span className="ml-3 text-lg font-bold text-[#006B3F] font-montserrat"></span>
             </Link>
           </div>
 
@@ -99,9 +96,9 @@ const Navbar = () => {
                   <div className="flex justify-between items-center p-4 border-b">
                     <div className="flex items-center">
                       <div className="h-10 w-10 rounded-full bg-[#006B3F] flex items-center justify-center">
-                        <span className="text-white font-playfair text-lg font-bold">DG</span>
+                        <span className="text-white font-playfair text-lg font-bold"></span>
                       </div>
-                      <span className="ml-3 text-lg font-bold text-[#006B3F] font-montserrat">DiscoverGhana</span>
+                      <span className="ml-3 text-lg font-bold text-[#006B3F] font-montserrat"></span>
                     </div>
                     <Button 
                       variant="ghost" 

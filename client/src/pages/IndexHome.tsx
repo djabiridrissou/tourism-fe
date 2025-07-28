@@ -1,52 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { Globe, MapPin, Heart, Menu, X, ChevronRight, Search, Users } from 'lucide-react';
+import { useGetDestinationsQuery } from '@/services/api';
 
 // Types for our data
 type Destination = {
-  id: number;
-  name: string;
-  image: string;
+  _id: string;
+  country: string;
+  region: string;
   description: string;
-  highlights: string[];
+  shortDescription: string;
+  imageUrl: string;
+  coordinates: any;
+  topAttractions: string[];
+  tags: string[];
+  createdAt: string;
+  updatedAt: string;
 };
-
-// Sample destinations from the document
-const destinations: Destination[] = [
-  {
-    id: 1,
-    name: "Togo",
-    image: "https://images.pexels.com/photos/27552807/pexels-photo-27552807/free-photo-of-mending-nets.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    description: "Une mosaïque culturelle de plus de 40 groupes ethniques avec des traditions riches et variées.",
-    highlights: ["Lomé", "Vallée de Tamberma", "Togoville", "Kpalimé", "Mont Agou"]
-  },
-  {
-    id: 2,
-    name: "Benin",
-    image: "https://images.pexels.com/photos/8657107/pexels-photo-8657107.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    description: "Considéré comme le berceau spirituel du vaudou, avec un riche patrimoine culturel.",
-    highlights: ["Ganvié", "Ouidah", "Abomey", "Parc National de Pendjari", "Porto-Novo"]
-  },
-  {
-    id: 3, 
-    name: "Ghana",
-    image: "https://images.pexels.com/photos/6567674/pexels-photo-6567674.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    description: "Connu pour sa fierté culturelle, son identité panafricaine et ses festivals vibrants.",
-    highlights: ["Cape Coast", "Accra", "Parc National de Kakum", "Lac Volta", "Kumasi"]
-  },
-  {
-    id: 4,
-    name: "Rwanda",
-    image: "https://images.pexels.com/photos/31835038/pexels-photo-31835038/free-photo-of-aerial-view-of-verdant-hills-in-rwanda.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
-    description: "Un pays de renouveau et de fierté, mêlant danses traditionnelles et innovation futuriste.",
-    highlights: ["Kigali", "Parc National des Volcans", "Lac Kivu", "Forêt de Nyungwe", "Villages culturels"]
-  }
-];
 
 // Homepage Component
 const IndexHome = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
+  const { data: apiResponse, isLoading: isLoadingDestinations } = useGetDestinationsQuery({ limit: 4 });
+
+  console.log(apiResponse, isLoadingDestinations);
 
   // Auto-rotate hero slides
   useEffect(() => {
@@ -75,38 +53,23 @@ const IndexHome = () => {
     }
   ];
 
+  // Get destinations from API response
+  const destinations = apiResponse?.data || [];
+
   return (
-    <div className="font-sans bg-white text-gray-800">
+    <div className="font-sans text-gray-800">
       {/* Navigation */}
       <nav className="fixed w-full z-50 bg-white/95 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0 flex items-center">
-                <Globe className="h-8 w-8 text-indigo-600" />
-                <span className="ml-2 text-2xl font-bold text-indigo-600">Mowoki</span>
+                <img src="/images/logo.png" alt="MOWOKI" className="h-12" />
               </div>
-              
-              {/* <div className="hidden md:ml-10 md:flex md:space-x-8">
-                <a href="#" className="text-indigo-600 font-medium">Accueil</a>
-                <a href="#" className="text-gray-700 hover:text-indigo-600 font-medium">Destinations</a>
-                <a href="#" className="text-gray-700 hover:text-indigo-600 font-medium">Expériences</a>
-                <a href="#" className="text-gray-700 hover:text-indigo-600 font-medium">À propos</a>
-                <a href="#" className="text-gray-700 hover:text-indigo-600 font-medium">Fondation</a>
-              </div> */}
             </div>
-            
-           {/*  <div className="hidden md:flex items-center space-x-4">
-              <button className="px-4 py-2 rounded-md text-indigo-600 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                Se connecter
-              </button>
-              <button className="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                S'inscrire
-              </button>
-            </div> */}
-            
+
             <div className="flex items-center md:hidden">
-              <button 
+              <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="p-2 rounded-md text-gray-700 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
@@ -115,7 +78,7 @@ const IndexHome = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Mobile menu */}
         {isMenuOpen && (
           <div className="md:hidden bg-white pt-2 pb-4 px-2 shadow-lg">
@@ -125,7 +88,7 @@ const IndexHome = () => {
               <a href="#" className="px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">Expériences</a>
               <a href="#" className="px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">À propos</a>
               <a href="#" className="px-3 py-2 rounded-md text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium">Fondation</a>
-              
+
               <div className="pt-4 flex flex-col space-y-2">
                 <button className="px-3 py-2 rounded-md text-indigo-600 border border-indigo-600 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   Se connecter
@@ -143,11 +106,11 @@ const IndexHome = () => {
       <div className="relative h-screen">
         {/* Hero Slide */}
         {heroSlides.map((slide, index) => (
-          <div 
+          <div
             key={index}
             className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ${index === activeSlide ? 'opacity-100' : 'opacity-0'}`}
           >
-            <div 
+            <div
               className="absolute inset-0 bg-cover bg-center"
               style={{ backgroundImage: `url(${slide.image})` }}
             >
@@ -160,11 +123,6 @@ const IndexHome = () => {
                     <p className="mt-4 text-xl sm:text-2xl text-white">
                       {slide.subtitle}
                     </p>
-                   {/*  <div className="mt-8">
-                      <button className="px-6 py-3 bg-indigo-600 text-white text-lg font-medium rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-indigo-200">
-                        Explorer maintenant
-                      </button>
-                    </div> */}
                   </div>
                 </div>
               </div>
@@ -204,7 +162,7 @@ const IndexHome = () => {
                 />
               </div>
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Date de départ</label>
               <input
@@ -212,7 +170,7 @@ const IndexHome = () => {
                 className="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
               />
             </div>
-            
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Voyageurs</label>
               <div className="relative">
@@ -227,9 +185,9 @@ const IndexHome = () => {
                 </select>
               </div>
             </div>
-            
+
             <div className="flex items-end">
-              <button className="w-full bg-indigo-600 text-white h-10 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 flex items-center justify-center">
+              <button className="w-full bg-orange-600 text-white h-10 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 flex items-center justify-center">
                 <Search className="h-5 w-5 mr-2" />
                 Rechercher
               </button>
@@ -255,47 +213,53 @@ const IndexHome = () => {
               Voir tout <ChevronRight className="h-5 w-5 ml-1" />
             </a>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {destinations.map((destination) => (
-              <div key={destination.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                <div className="relative">
-                  <img 
-                    src={destination.image} 
-                    alt={destination.name} 
-                    className="w-full h-48 object-cover"
-                  />
-                  <button className="absolute top-3 right-3 p-1.5 bg-white rounded-full shadow hover:bg-gray-100">
-                    <Heart className="h-5 w-5 text-gray-400 hover:text-red-500" />
-                  </button>
-                </div>
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-gray-900">{destination.name}</h3>
-                  <p className="mt-2 text-sm text-gray-600 line-clamp-2">{destination.description}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {destination.highlights.slice(0, 3).map((highlight, index) => (
-                      <span key={index} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
-                        {highlight}
-                      </span>
-                    ))}
-                    {destination.highlights.length > 3 && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
-                        +{destination.highlights.length - 3}
-                      </span>
-                    )}
+
+          {isLoadingDestinations ? (
+            <div className="flex justify-center items-center h-64">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              {destinations.map((destination: any) => (
+                <div key={destination._id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                  <div className="relative">
+                    <img
+                      src={`${import.meta.env.VITE_BASE_URL}${destination.imageUrl}`}
+                      alt={`${destination.country} - ${destination.region}`}
+                      className="w-full h-48 object-cover"
+                    />
+                    <button className="absolute top-3 right-3 p-1.5 bg-white rounded-full shadow hover:bg-gray-100">
+                      <Heart className="h-5 w-5 text-gray-400 hover:text-red-500" />
+                    </button>
                   </div>
-                  <div className="mt-4">
-                    <a 
-                      href="#" 
-                      className="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center"
-                    >
-                      Découvrir <ChevronRight className="h-4 w-4 ml-1" />
-                    </a>
+                  <div className="p-4">
+                    <h3 className="text-lg font-semibold text-gray-900">{destination.country} - {destination.region}</h3>
+                    <p className="mt-2 text-sm text-gray-600 line-clamp-2">{destination.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {destination.topAttractions.slice(0, 3).map((highlight: any, index: any) => (
+                        <span key={index} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
+                          {highlight}
+                        </span>
+                      ))}
+                      {destination.topAttractions.length > 3 && (
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                          +{destination.topAttractions.length - 3}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-4">
+                      <a
+                        href="#"
+                        className="text-indigo-600 hover:text-indigo-800 text-sm font-medium flex items-center"
+                      >
+                        Découvrir <ChevronRight className="h-4 w-4 ml-1" />
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -312,9 +276,9 @@ const IndexHome = () => {
             </p>
             <div className="mt-8">
               <div className="flex items-center">
-                <img 
-                  src="https://images.pexels.com/photos/220213/pexels-photo-220213.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
-                  alt="Jeremies Atevei PIMIZI" 
+                <img
+                  src="https://images.pexels.com/photos/220213/pexels-photo-220213.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                  alt="Jeremies Atevei PIMIZI"
                   className="h-12 w-12 rounded-full object-cover"
                 />
                 <div className="ml-4">
@@ -326,34 +290,29 @@ const IndexHome = () => {
                 "Le nom Mowoki signifie 'Je vais' en Kabye, une langue parlée dans le nord du Togo. Il reflète un esprit de mouvement, de but et de découverte."
               </blockquote>
             </div>
-            <div className="mt-6">
-              <button className="inline-flex items-center px-4 py-2 border border-indigo-600 text-indigo-600 rounded-md hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                En savoir plus
-              </button>
-            </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-4">
-              <img 
-                src="https://images.pexels.com/photos/811029/pexels-photo-811029.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
-                alt="Expérience Mowoki 1" 
+              <img
+                src="https://images.pexels.com/photos/811029/pexels-photo-811029.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                alt="Expérience Mowoki 1"
                 className="w-full h-40 object-cover rounded-lg"
               />
-              <img 
-                src="https://images.pexels.com/photos/2533092/pexels-photo-2533092.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
-                alt="Expérience Mowoki 2" 
+              <img
+                src="https://images.pexels.com/photos/2533092/pexels-photo-2533092.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                alt="Expérience Mowoki 2"
                 className="w-full h-64 object-cover rounded-lg"
               />
             </div>
             <div className="space-y-4 pt-8">
-              <img 
-                src="https://images.pexels.com/photos/1059608/pexels-photo-1059608.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
-                alt="Expérience Mowoki 3" 
+              <img
+                src="https://images.pexels.com/photos/1059608/pexels-photo-1059608.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                alt="Expérience Mowoki 3"
                 className="w-full h-64 object-cover rounded-lg"
               />
-              <img 
-                src="https://images.pexels.com/photos/6243465/pexels-photo-6243465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" 
-                alt="Expérience Mowoki 4" 
+              <img
+                src="https://images.pexels.com/photos/6243465/pexels-photo-6243465.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+                alt="Expérience Mowoki 4"
                 className="w-full h-40 object-cover rounded-lg"
               />
             </div>
@@ -362,94 +321,55 @@ const IndexHome = () => {
       </div>
 
       {/* Featured Experiences */}
-      <div className="bg-indigo-800 text-white py-16">
+      <div className="bg-orange-600 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold">Expériences uniques en Afrique</h2>
-            <p className="mt-4 text-lg text-indigo-200 max-w-3xl mx-auto">
+            <p className="mt-4 text-lg text-indigo-100 max-w-3xl mx-auto">
               Des cérémonies spirituelles à Ouidah aux cascades cachées du Togo, chaque voyage est conçu pour vous immerger dans l'âme de l'Afrique.
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-indigo-900 rounded-lg p-6">
-              <div className="h-12 w-12 rounded-md bg-indigo-700 flex items-center justify-center mb-4">
-                <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold">Immersion culturelle</h3>
-              <p className="mt-2 text-indigo-200">
-                Participez à des cérémonies traditionnelles, apprenez l'artisanat local et partagez le quotidien des communautés.
-              </p>
-            </div>
-            
-            <div className="bg-indigo-900 rounded-lg p-6">
-              <div className="h-12 w-12 rounded-md bg-indigo-700 flex items-center justify-center mb-4">
-                <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold">Nature préservée</h3>
-              <p className="mt-2 text-indigo-200">
-                Explorez des sites naturels époustouflants et secrets, loin des circuits touristiques traditionnels.
-              </p>
-            </div>
-            
-            <div className="bg-indigo-900 rounded-lg p-6">
-              <div className="h-12 w-12 rounded-md bg-indigo-700 flex items-center justify-center mb-4">
-                <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold">Tourisme d'impact</h3>
-              <p className="mt-2 text-indigo-200">
-                Voyagez de manière responsable en soutenant des projets communautaires à travers la Fondation Mowoki.
-              </p>
-            </div>
-          </div>
-          
-          {/* Experience Cards */}
+
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="bg-indigo-700 rounded-lg overflow-hidden">
+            <div className="bg-orange-800 rounded-lg overflow-hidden">
               <img src="https://www.kanaga-at.com/wp-content/uploads/2021/07/benin_festival_vudu_foto_a._gagliardo.jpg" alt="Cérémonie vaudou" className="w-full h-48 object-cover" />
               <div className="p-5">
-                <span className="inline-block px-2 py-1 text-xs font-semibold bg-indigo-900 text-white rounded-md mb-2">Bénin</span>
+                <span className="inline-block px-2 py-1 text-xs font-semibold bg-orange-900 text-white rounded-md mb-2">Bénin</span>
                 <h3 className="text-lg font-semibold text-white">Cérémonie vaudou à Ouidah</h3>
                 <p className="mt-2 text-indigo-200 text-sm">Découvrez les racines spirituelles du vaudou et assistez à une cérémonie authentique guidée par un prêtre local.</p>
                 <div className="mt-4 flex justify-between items-center">
                   <span className="text-white font-semibold">À partir de 120€</span>
-                  <button className="text-white bg-indigo-900 hover:bg-indigo-800 px-3 py-1 rounded text-sm">
+                  <button className="text-white bg-orange-900 hover:bg-orange-800 px-3 py-1 rounded text-sm">
                     Détails
                   </button>
                 </div>
               </div>
             </div>
-            
-            <div className="bg-indigo-700 rounded-lg overflow-hidden">
+
+            <div className="bg-orange-800 rounded-lg overflow-hidden">
               <img src="https://kumakonda.com/wp-content/uploads/Benin-togo-ghana-y-burkina-faso.jpg" alt="Koutammakou" className="w-full h-48 object-cover" />
               <div className="p-5">
-                <span className="inline-block px-2 py-1 text-xs font-semibold bg-indigo-900 text-white rounded-md mb-2">Togo</span>
+                <span className="inline-block px-2 py-1 text-xs font-semibold bg-orange-900 text-white rounded-md mb-2">Togo</span>
                 <h3 className="text-lg font-semibold text-white">Villages Batammariba</h3>
                 <p className="mt-2 text-indigo-200 text-sm">Séjournez dans les maisons-tours de la vallée de Koutammakou et découvrez la culture unique du peuple Batammariba.</p>
                 <div className="mt-4 flex justify-between items-center">
                   <span className="text-white font-semibold">À partir de 95€</span>
-                  <button className="text-white bg-indigo-900 hover:bg-indigo-800 px-3 py-1 rounded text-sm">
+                  <button className="text-white bg-orange-900 hover:bg-orange-800 px-3 py-1 rounded text-sm">
                     Détails
                   </button>
                 </div>
               </div>
             </div>
-            
-            <div className="bg-indigo-700 rounded-lg overflow-hidden">
+
+            <div className="bg-orange-800 rounded-lg overflow-hidden">
               <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/21/0d/ab/49/slave-route-view-from.jpg?w=1200&h=700&s=1" alt="Elmina Castle" className="w-full h-48 object-cover" />
               <div className="p-5">
-                <span className="inline-block px-2 py-1 text-xs font-semibold bg-indigo-900 text-white rounded-md mb-2">Ghana</span>
+                <span className="inline-block px-2 py-1 text-xs font-semibold bg-orange-900 text-white rounded-md mb-2">Ghana</span>
                 <h3 className="text-lg font-semibold text-white">Route des esclaves</h3>
                 <p className="mt-2 text-indigo-200 text-sm">Parcourez les sites historiques de la traite transatlantique et connectez-vous à cette histoire poignante.</p>
                 <div className="mt-4 flex justify-between items-center">
                   <span className="text-white font-semibold">À partir de 150€</span>
-                  <button className="text-white bg-indigo-900 hover:bg-indigo-800 px-3 py-1 rounded text-sm">
+                  <button className="text-white bg-orange-900 hover:bg-orange-800 px-3 py-1 rounded text-sm">
                     Détails
                   </button>
                 </div>
@@ -462,7 +382,7 @@ const IndexHome = () => {
       {/* Testimonials */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">Ce que disent nos voyageurs</h2>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-white p-6 rounded-lg shadow">
             <div className="flex items-center mb-4">
@@ -480,7 +400,7 @@ const IndexHome = () => {
               </p>
             </div>
           </div>
-          
+
           <div className="bg-white p-6 rounded-lg shadow">
             <div className="flex items-center mb-4">
               <div className="flex-shrink-0">
@@ -498,7 +418,7 @@ const IndexHome = () => {
               </p>
             </div>
           </div>
-          
+
           <div className="bg-white p-6 rounded-lg shadow">
             <div className="flex items-center mb-4">
               <div className="flex-shrink-0">
@@ -557,13 +477,14 @@ const IndexHome = () => {
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider">Mowoki</h3>
               <ul className="mt-4 space-y-2">
+                <li><a href="/login" className="text-gray-400 hover:text-white">Portail</a></li>
                 <li><a href="#" className="text-gray-400 hover:text-white">À propos</a></li>
                 <li><a href="#" className="text-gray-400 hover:text-white">Notre histoire</a></li>
                 <li><a href="#" className="text-gray-400 hover:text-white">Équipe</a></li>
                 <li><a href="#" className="text-gray-400 hover:text-white">Carrières</a></li>
               </ul>
             </div>
-            
+
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider">Destinations</h3>
               <ul className="mt-4 space-y-2">
@@ -574,7 +495,7 @@ const IndexHome = () => {
                 <li><a href="#" className="text-gray-400 hover:text-white">Toutes les destinations</a></li>
               </ul>
             </div>
-            
+
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider">Aide</h3>
               <ul className="mt-4 space-y-2">
@@ -584,7 +505,7 @@ const IndexHome = () => {
                 <li><a href="#" className="text-gray-400 hover:text-white">Conditions générales</a></li>
               </ul>
             </div>
-            
+
             <div>
               <h3 className="text-sm font-semibold uppercase tracking-wider">Fondation</h3>
               <ul className="mt-4 space-y-2">
@@ -595,7 +516,7 @@ const IndexHome = () => {
               </ul>
             </div>
           </div>
-          
+
           <div className="mt-12 pt-8 border-t border-gray-800">
             <div className="md:flex md:items-center md:justify-between">
               <div className="flex justify-center md:order-2 space-x-6">
