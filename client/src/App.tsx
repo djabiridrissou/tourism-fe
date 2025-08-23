@@ -11,13 +11,16 @@ import Profile from "@/pages/Profile";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Login from "./pages/Login";
-import { DivideCircle } from "lucide-react";
 import 'antd/dist/reset.css';
-import { useState } from "react";
 import AdminLayout from "./components/layout/AdminLayout";
 import ProtectedRoute from "./components/common/ProtectedRoute";
+import AdminHome from "./pages/admin/AdminHome";
+import { ClientsPage } from "./pages/admin/Clients";
+import { FinancesPage } from "./pages/admin/Finance";
+import { HebergementsPage } from "./pages/admin/Hebergements";
 import Destinations from "./pages/admin/Destinations";
-
+import QuickStats from "./pages/admin/sections/QuickStats";
+import { TransportPage } from "./pages/admin/Transport";
 
 
 function AppRouter() {
@@ -28,9 +31,14 @@ function AppRouter() {
 
       <Route path="/admin" element={<ProtectedRoute />}>
         <Route element={<AdminLayout />}>
-          <Route path="dashboard" element={<div>Dashboard Content</div>} />
+          <Route path="dashboard" element={<AdminHome />} />
           <Route path="destinations" element={<Destinations />} />
           <Route path="experiences" element={<div>Experiences</div>} />
+          <Route path="clients" element={<ClientsPage />} />
+          <Route path="finances" element={<FinancesPage />} />
+          <Route path="hostings" element={<HebergementsPage />} />
+          <Route path="branding" element={<QuickStats />} />
+          <Route path="transports" element={<TransportPage />} />
         </Route>
       </Route>
 

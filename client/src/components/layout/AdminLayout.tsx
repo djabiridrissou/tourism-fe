@@ -11,7 +11,10 @@ import {
   LogoutOutlined,
   GlobalOutlined,
   CarryOutOutlined,
-  ExpandOutlined
+  ExpandOutlined,
+  CarOutlined,
+  DollarOutlined,
+  HomeOutlined
 
 } from '@ant-design/icons';
 import { 
@@ -52,11 +55,29 @@ const AdminLayout = () => {
       onClick: () => navigate('/admin/destinations')
     },
     {
-      key: 'experiences',
-      icon:   <ExpandOutlined />,
-      label: 'Experiences',
-      onClick: () => navigate('/admin/experiences')
+      key: 'clients',
+      icon: <UserOutlined />,
+      label: 'Clients',
+      onClick: () => navigate('/admin/clients')
     },
+    {
+      key: 'finances',
+      icon: <DollarOutlined />,
+      label: 'Finances',
+      onClick: () => navigate('/admin/finances')
+    },
+    {
+      key: 'hostings',
+      icon: <HomeOutlined />,
+      label: 'Hébergements',
+      onClick: () => navigate('/admin/hostings')
+    },
+    {
+      key: 'transports',
+      icon: <CarOutlined />,
+      label: 'Transports',
+      onClick: () => navigate('/admin/transports')
+    }
   ];
   
   // Menu items pour le dropdown du profil
