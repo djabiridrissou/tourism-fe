@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Globe, MapPin, Heart, Menu, X, ChevronRight, Search, Users } from 'lucide-react';
 import { useGetDestinationsQuery } from '@/services/api';
+import { Button } from 'antd';
+import { useNavigate } from 'react-router-dom';
 
 // Types for our data
 type Destination = {
@@ -19,6 +21,7 @@ type Destination = {
 
 // Homepage Component
 const IndexHome = () => {
+  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
@@ -66,8 +69,21 @@ const IndexHome = () => {
               <div className="flex-shrink-0 flex items-center">
                 <img src="/images/logo.png" alt="MOWOKI" className="h-12" />
               </div>
+
+             
             </div>
 
+<div className='flex mt-4'>
+  <Button 
+              type="primary" 
+         //</div></div>     icon={<UserOutlined />}
+              onClick={() => navigate('/login')}
+              className="bg-orange-500 hover:bg-orange-600 border-orange-500"
+            >
+              Se connecter
+            </Button>
+</div>
+            
             <div className="flex items-center md:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}

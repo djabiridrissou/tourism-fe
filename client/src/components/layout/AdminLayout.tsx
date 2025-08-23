@@ -188,6 +188,15 @@ const AdminLayout = () => {
                 ]}
               />
             </div>
+
+            <Button 
+              type="primary" 
+              icon={<UserOutlined />}
+              onClick={() => navigate('/login')}
+              className="bg-orange-500 hover:bg-orange-600 border-orange-500"
+            >
+              Se connecter
+            </Button>
             
             <div className="flex items-center space-x-4">
               {/* Notifications */}
